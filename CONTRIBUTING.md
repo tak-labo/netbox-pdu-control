@@ -109,7 +109,7 @@ Before you submit a pull request, check that it meets these guidelines:
 2. If the pull request adds functionality, the docs should be updated. Put
    your new functionality into a function with a docstring, and add the
    feature to the list in README.md.
-3. The pull request should work for Python 3.12 and 3.13 (the versions covered by CI). Check
+3. The pull request should work for Python 3.12, 3.13 and 3.14, and for NetBox 4.6 and 4.7 (the versions covered by CI). Check
    https://github.com/tak-labo/netbox-pdu-control/actions
    and make sure that the tests pass for all supported Python versions.
 

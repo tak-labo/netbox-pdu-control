@@ -7,10 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-30
+
+Compatibility release adding NetBox 4.7 support. NetBox 4.6 is still supported.
+There are no new plugin migrations.
+
+### Upgrade notes
+- NetBox 4.7 itself requires PostgreSQL 15 or later with the `ltree` extension,
+  and Redis 6.0 or later. Its database migration can take several minutes on
+  large installations, so check the NetBox 4.7 release notes before upgrading.
+- If you use netbox-secrets, upgrade it to 3.2.0 or later together with NetBox
+  4.7 (netbox-secrets 3.2.0 supports NetBox 4.7.1 and later 4.7 releases).
+
 ### Added
+- NetBox 4.7.x support (`max_version` bumped to 4.7.99)
 - `docs/structure.html` + `docs/structure.json` — a single self-contained,
   dependency-free HTML page with an interactive node graph of the plugin's
   module structure and data model (linked from `docs/design.md`).
+
+### Changed
+- CI: test NetBox 4.6.10 and 4.7.8 on Python 3.12, 3.13 and 3.14
+- Package classifiers: add Django 6.1, drop Django 5.1
+- Test configuration: remove the `EMAIL_*` settings, which NetBox does not use
 
 ## [0.6.1] - 2026-08-02
 

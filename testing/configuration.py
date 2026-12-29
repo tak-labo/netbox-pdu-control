@@ -121,13 +121,6 @@ MEDIA_ROOT = "/tmp/netbox_media"
 SESSION_COOKIE_SECURE = False
 CSRF_COOKIE_SECURE = False
 
-# Email configuration (for testing only)
-EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-EMAIL_SERVER = "localhost"
-EMAIL_PORT = 25
-EMAIL_TIMEOUT = 10
-EMAIL_FROM_EMAIL = "netbox@localhost"
-
 # Do not exempt any views - required for permission tests (403 checks)
 EXEMPT_VIEW_PERMISSIONS = []
 
