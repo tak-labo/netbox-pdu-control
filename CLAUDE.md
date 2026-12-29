@@ -96,7 +96,7 @@ Standard NetBox DRF pattern. **`api_password` is intentionally excluded from `Ma
 
 ### GraphQL (`graphql/`)
 
-Strawberry/strawberry-django. Covers all three main models. `enums.py` mirrors `choices.py` for GraphQL consumers.
+Strawberry/strawberry-django. Covers all three main models. `enums.py` mirrors `choices.py` for GraphQL consumers. **`api_password` is intentionally excluded from `ManagedPDUType`** — never switch that type to `fields="__all__"`, which silently overrides `exclude`.
 
 ## Key Conventions
 

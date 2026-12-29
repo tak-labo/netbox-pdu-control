@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-30
+
+### Security
+- The GraphQL API no longer exposes `ManagedPDU.api_password`. Previously the
+  `ManagedPDUType` GraphQL type included every model field, so a GraphQL query
+  could read the plaintext PDU password. Upgrading is recommended for everyone
+  who stores PDU credentials in the plaintext fields, and rotating those PDU
+  passwords is advised if untrusted users or tokens had view access to managed
+  PDUs. GraphQL queries that select `api_password` now fail validation.
+
 ### Added
 - `docs/structure.html` + `docs/structure.json` — a single self-contained,
   dependency-free HTML page with an interactive node graph of the plugin's

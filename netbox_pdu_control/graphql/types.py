@@ -12,7 +12,9 @@ if TYPE_CHECKING:
     from ipam.graphql.types import IPAddressType
 
 
-@strawberry_django.type(models.ManagedPDU, fields="__all__", filters=filters.ManagedPDUFilter)
+# api_password is stored in plaintext and must never be readable through the API. Do not add fields="__all__" here:
+# strawberry_django ignores `exclude` when it is set.
+@strawberry_django.type(models.ManagedPDU, exclude=["api_password"], filters=filters.ManagedPDUFilter)
 class ManagedPDUType(NetBoxObjectType):
     device: Annotated["DeviceType", strawberry.lazy("dcim.graphql.types")]
     ip_address: Annotated["IPAddressType", strawberry.lazy("ipam.graphql.types")] | None
