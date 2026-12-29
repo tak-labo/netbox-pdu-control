@@ -2,7 +2,7 @@
 
 NetBox plugin for PDU management.
 
-![NetBox](https://img.shields.io/badge/NetBox-4.5%20%7C%204.6-blue)
+![NetBox](https://img.shields.io/badge/NetBox-4.6%20%7C%204.7-blue)
 ![Python](https://img.shields.io/badge/Python-3.12%2B-blue)
 ![PyPI](https://img.shields.io/pypi/v/netbox-pdu-control)
 ![License](https://img.shields.io/badge/License-Apache%202.0-green)
@@ -270,6 +270,7 @@ Once at least two snapshots have been saved (git-backed only), two views compare
 
 | Plugin version | NetBox version |
 |---------------|----------------|
+| 0.7.0 | 4.6.0 – 4.7.xx |
 | 0.4.0 – 0.6.0 | 4.6.0+ (NetBox 4.5.x support dropped) |
 | 0.3.0 – 0.3.6 | 4.5.0 – 4.6.xx |
 | 0.1.0 – 0.2.0 | 4.5.0 – 4.5.xx |

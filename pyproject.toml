@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name =  "netbox-pdu-control"
-version = "0.6.1"
+version = "0.7.0"
 authors = [
     {name = "Takahiro Nagafuchi", email = "8895617+tak-55@users.noreply.github.com"},
 ]
@@ -20,8 +20,8 @@ keywords = ["netbox", "netbox-plugin"]
 classifiers=[
     'Development Status :: 3 - Alpha',
     'Framework :: Django',
-    'Framework :: Django :: 5.1',
     'Framework :: Django :: 6.0',
+    'Framework :: Django :: 6.1',
     'Intended Audience :: Developers',
     'Intended Audience :: System Administrators',
     'Intended Audience :: Telecommunications Industry',

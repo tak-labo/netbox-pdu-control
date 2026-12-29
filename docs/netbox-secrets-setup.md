@@ -17,6 +17,9 @@ netbox-pdu-control 側は netbox-secrets を**ソフト依存**として扱う�
 netbox-secrets が未導入でも既存の平文フィールド(`API Username` / `API Password`)がそのまま動作します。
 以降の手順は netbox-secrets を実際に使う場合のみ必要です。
 
+> **NetBox 4.7 を使う場合**: netbox-secrets **3.2.0 以降**が必要です(3.2.0 の対応範囲は NetBox 4.7.1 – 4.7.99)。
+> NetBox を 4.6 から 4.7 に上げるときは、netbox-secrets も同時にアップグレードしてください。
+
 ### 通常環境(非Docker)
 
 ```bash
