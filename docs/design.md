@@ -439,7 +439,7 @@ graph LR
 ```
 
 - REST API: NetBox標準の `NetBoxModelViewSet` + `NetBoxModelSerializer` パターン。`ManagedPDUSerializer.api_password` は `write_only=True` — **書き込みは可能だがレスポンスには一切出力されない**(平文保存フィールドの漏洩防止)。
-- GraphQL: strawberry-django ベース。`enums.py` が `choices.py` の選択肢をGraphQL Enumとしてミラーリング。
+- GraphQL: strawberry-django ベース。`enums.py` が `choices.py` の選択肢をGraphQL Enumとしてミラーリング。`ManagedPDUType` は `api_password` を `exclude` しており、GraphQL からは取得できない。
 
 ---
 

@@ -40,6 +40,52 @@ class ManagedPDUGraphQLTest(PluginGraphQLTestCase):
         self.assertEqual(response["data"]["managed_pdu"]["id"], str(self.pdu.pk))
 
 
+class ManagedPDUGraphQLPasswordTest(PluginGraphQLTestCase):
+    """api_password is stored in plaintext and must never be readable through GraphQL."""
+
+    PASSWORD = "graphql-must-not-leak-this"
+
+    @classmethod
+    def setUpTestData(cls):
+        cls.pdu = create_test_pdu(api_password=cls.PASSWORD)
+        PDUOutlet.objects.create(managed_pdu=cls.pdu, outlet_number=1)
+
+    def _assert_password_not_exposed(self):
+        # The user can read the object itself, so a missing password is not just a permission failure
+        response = self.execute_query("query { managed_pdu_list { id api_username } }")
+        self.assertIsNone(response.get("errors"))
+        self.assertEqual(
+            response["data"]["managed_pdu_list"], [{"id": str(self.pdu.pk), "api_username": self.pdu.api_username}]
+        )
+
+        queries = {
+            "list": "query { managed_pdu_list { api_password } }",
+            "detail": f"query {{ managed_pdu(id: {self.pdu.pk}) {{ api_password }} }}",
+            "nested": "query { pdu_outlet_list { managed_pdu { api_password } } }",
+        }
+        for name, query in queries.items():
+            with self.subTest(query=name):
+                response = self.execute_query(query)
+                self.assertNotIn(self.PASSWORD, str(response))
+                self.assertIn("Cannot query field 'api_password'", str(response.get("errors")))
+
+    def test_password_not_exposed_to_superuser(self):
+        self.client.force_login(self.create_test_user(username="graphql-superuser", is_superuser=True))
+        self._assert_password_not_exposed()
+
+    def test_password_not_exposed_to_view_only_user(self):
+        self.add_permissions("netbox_pdu_control.view_managedpdu", "netbox_pdu_control.view_pduoutlet")
+        self._assert_password_not_exposed()
+
+    def test_password_not_in_schema(self):
+        self.add_permissions("netbox_pdu_control.view_managedpdu")
+        response = self.execute_query('query { __type(name: "ManagedPDUType") { fields { name } } }')
+        self.assertIsNone(response.get("errors"))
+        names = {field["name"] for field in response["data"]["__type"]["fields"]}
+        self.assertIn("api_username", names)
+        self.assertNotIn("api_password", names)
+
+
 class PDUOutletGraphQLTest(PluginGraphQLTestCase):
     """Tests for PDUOutlet GraphQL queries."""
 
